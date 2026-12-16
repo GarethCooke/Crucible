@@ -13,6 +13,7 @@ import type { Metadata } from 'next'
 import { CodeCompare } from '@/components/CodeCompare'
 import { Benchmark } from '@/components/Benchmark'
 import { InProgressNotice } from '@/components/InProgressNotice'
+import { ProseTable } from '@/components/ProseTable'
 import { PressureSweep } from '@/components/charts/PressureSweep'
 import { TimeVsN } from '@/components/charts/TimeVsN'
 import { ThroughputBars } from '@/components/charts/ThroughputBars'
@@ -20,7 +21,7 @@ import { LatencyMatrix } from '@/components/charts/LatencyMatrix'
 import { getAllPosts } from '@/lib/posts'
 import { SYNTAX_THEME } from '@/lib/syntax'
 
-const components = { CodeCompare, Benchmark, InProgressNotice, PressureSweep, TimeVsN, ThroughputBars, LatencyMatrix }
+const components = { CodeCompare, Benchmark, InProgressNotice, PressureSweep, TimeVsN, ThroughputBars, LatencyMatrix, table: ProseTable }
 
 const POSTS_DIR = path.join(process.cwd(), 'src/posts')
 
@@ -63,7 +64,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
 
   return (
     <article>
-      <div className="flex items-center justify-between mb-12">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-12">
         <a
           href="/"
           className="text-sm transition-opacity hover:opacity-70"
@@ -72,7 +73,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
           ← All posts
         </a>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 min-w-0 w-full sm:w-auto">
           {prev && (
             <a
               href={`/posts/${prev.slug}`}
@@ -156,7 +157,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
 
       <footer className="mt-16">
         {(prev || next) && (
-          <nav className="border-t pt-8 mb-8 grid grid-cols-2 gap-4" style={{ borderColor: 'var(--border-color)' }}>
+          <nav className="border-t pt-8 mb-8 grid grid-cols-2 gap-4 break-words" style={{ borderColor: 'var(--border-color)' }}>
             <div>
               {prev && (
                 <a

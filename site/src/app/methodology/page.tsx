@@ -25,7 +25,7 @@ function Commitment({
       >
         {n}
       </span>
-      <div>
+      <div className="min-w-0">
         <h3
           className="font-sans font-semibold mb-1"
           style={{ color: "var(--text-primary)" }}

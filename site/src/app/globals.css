@@ -253,6 +253,11 @@ body {
 /* ── Prose styles for MDX content ────────────────────────────────────────── */
 .prose {
   color: var(--text-primary);
+  /* A long URL or inline code token breaks rather than widening a phone screen. */
+  overflow-wrap: break-word;
+}
+.prose pre {
+  overflow-x: auto;
 }
 .prose h1, .prose h2, .prose h3 {
   font-family: var(--font-sans);
@@ -334,6 +339,15 @@ html.light [data-rehype-pretty-code-figure] pre[data-theme='dark']  { display: n
 html.light [data-rehype-pretty-code-figure] pre[data-theme='light'] { display: block; }
 
 /* ── Prose tables ─────────────────────────────────────────────────────────── */
+/* MDX tables are wrapped (components/ProseTable.tsx) so a wide one scrolls in
+   its own box on a phone. */
+.prose-table-scroll {
+  overflow-x: auto;
+  margin-bottom: 1.75rem;
+}
+.prose-table-scroll > table {
+  margin-bottom: 0;
+}
 .prose table {
   width: 100%;
   border-collapse: collapse;
