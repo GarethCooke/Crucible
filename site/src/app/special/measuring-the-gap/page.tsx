@@ -27,7 +27,7 @@ function SpecialBadge() {
 
 function Section({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="mb-14">
+    <section id={id} className="mb-14 kit-flow">
       {children}
     </section>
   )
@@ -116,7 +116,7 @@ export default async function MeasuringTheGapPage() {
       </div>
 
       {/* Header */}
-      <header className="mb-12">
+      <header className="mb-12 kit-flow">
         <p className="font-mono text-xs uppercase tracking-widest mb-3" style={{ color: 'var(--cyan)' }}>
           2026-06-02
         </p>

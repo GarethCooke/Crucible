@@ -1,40 +1,43 @@
 @import "tailwindcss";
+@import "../../vendor/site-kit/kit.css";
 
 /*
-  Crucible design system — mirrors garethcooke.com exactly.
+  Crucible design system. Tokens (palette, surfaces, widths, measure) come from
+  site-kit, copied into vendor/site-kit/ from a tagged release: never edit that
+  copy, take a new release instead.
   Space Grotesk (headings) · JetBrains Mono (code/labels) · Inter (body)
   Accent: hue 222 (blue-cyan)
 */
 @theme {
-  /* Accent palette — hue 222 */
-  --color-accent-50:  oklch(97% 0.03 222);
-  --color-accent-100: oklch(93% 0.06 222);
-  --color-accent-200: oklch(87% 0.10 222);
-  --color-accent-300: oklch(79% 0.14 222);
-  --color-accent-400: oklch(72% 0.17 222);
-  --color-accent-500: oklch(65% 0.18 222);
-  --color-accent-600: oklch(57% 0.17 222);
-  --color-accent-700: oklch(48% 0.15 222);
-  --color-accent-800: oklch(38% 0.12 222);
-  --color-accent-900: oklch(28% 0.09 222);
+  /* Accent palette — hue 222, from site-kit */
+  --color-accent-50:  var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
 
-  /* Dark background palette */
-  --color-surface-900: #06090f;
-  --color-surface-800: #090e18;
-  --color-surface-700: #0c1220;
-  --color-surface-600: #1c2d4a;
+  /* Dark background palette, from site-kit */
+  --color-surface-900: var(--surface-900);
+  --color-surface-800: var(--surface-800);
+  --color-surface-700: var(--surface-700);
+  --color-surface-600: var(--surface-600);
 
-  /* Content shell — 1120px column with 24px gutters, matching garethcooke.com
-     (Navbar.tsx:87, Footer.tsx:19, ProjectDetailClient.tsx:236) and .topnav-inner
-     below. Backs the max-w-shell utility used by <main> and the footer. */
-  --container-shell: 1120px;
+  /* Content shell: the width comes from site-kit's --shell (1120px, 24px
+     gutters), the same on every site of the estate. Backs the max-w-shell
+     utility used by <main> and the footer, and .topnav-inner below. */
+  --container-shell: var(--shell);
 
   /* Fonts */
   --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
-  /* Semantic colour aliases — mirrors :root CSS variables so Tailwind can
+  /* Semantic colour aliases for site-kit's variables, so Tailwind can
      generate utilities like text-text-primary, bg-bg-card, text-cyan, etc. */
   --color-text-primary:   var(--text-primary);
   --color-text-secondary: var(--text-secondary);
@@ -45,30 +48,6 @@
   --color-border-color:   var(--border-color);
   --color-border-hover:   var(--border-hover);
   --color-cyan:           var(--cyan);
-}
-
-:root {
-  --bg-primary:     #06090f;
-  --bg-secondary:   #090e18;
-  --bg-card:        #0c1220;
-  --text-primary:   #eef2f7;
-  --text-secondary: #8b9dbf;
-  --text-muted:     #435270;
-  --border-color:   rgba(255,255,255,0.07);
-  --border-hover:   rgba(255,255,255,0.14);
-  --cyan:           oklch(65% 0.18 222);
-}
-
-html.light {
-  --bg-primary:     #f5f7fb;
-  --bg-secondary:   #ffffff;
-  --bg-card:        #eef1f8;
-  --text-primary:   #0f172a;
-  --text-secondary: #475569;
-  --text-muted:     #64748b;
-  --border-color:   rgba(0,0,0,0.08);
-  --border-hover:   rgba(0,0,0,0.15);
-  --cyan:           #0e7490;
 }
 
 html {

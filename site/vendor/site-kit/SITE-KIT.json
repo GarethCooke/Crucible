@@ -1,0 +1,13 @@
+{
+  "package": "@garethcooke/site-kit",
+  "tag": "v1.0.0",
+  "commit": "648c996fd499cd8053e30c4cfa0836be4416c7ab",
+  "files": [
+    "kit.css",
+    "tokens.css",
+    "layout.css",
+    "tokens.mjs",
+    "tokens.d.mts"
+  ],
+  "note": "Copied by site-kit scripts/vendor.mjs. Never edit these files: copy a new release instead."
+}
