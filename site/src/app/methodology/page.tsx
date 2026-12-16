@@ -25,7 +25,7 @@ function Commitment({
       >
         {n}
       </span>
-      <div>
+      <div className="min-w-0">
         <h3
           className="font-sans font-semibold mb-1"
           style={{ color: "var(--text-primary)" }}
@@ -61,7 +61,7 @@ function Ref({ href, children }: { href: string; children: React.ReactNode }) {
 
 export default function MethodologyPage() {
   return (
-    <div className="prose prose-invert fu">
+    <div className="prose prose-invert fu kit-flow">
       <p
         className="font-mono text-xs uppercase tracking-widest mb-3"
         style={{ color: "var(--cyan)" }}

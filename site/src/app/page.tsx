@@ -14,7 +14,7 @@ export default async function HomePage() {
 
   return (
     <div>
-      <section className="mb-16 fu">
+      <section className="mb-16 fu kit-flow">
         <p
           className="text-sm font-mono uppercase tracking-widest mb-4"
           style={{ color: 'var(--cyan)' }}
@@ -27,7 +27,7 @@ export default async function HomePage() {
         >
           C++ performance engineering,<br />measured.
         </h1>
-        <p className="text-lg max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
+        <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
           Each post is a focused optimisation problem — naive vs tuned implementations,
           real hardware measurements on a documented reference machine, and visualisations
           of system behaviour rather than algorithm steps.

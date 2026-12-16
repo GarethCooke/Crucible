@@ -1,0 +1,161 @@
+/* @garethcooke/site-kit 1.0.0. Generated from tokens.css and layout.css by scripts/build.mjs: edit those, not this. */
+
+/*
+  @garethcooke/site-kit — tokens
+
+  The palette, faces and widths shared by garethcooke.com and its companion
+  sites. Values are garethcooke.com's at 4da5eab (2026-12-10); the muted pair is
+  its ca399d7, and the chart series are Touchstone's, where their colour-vision
+  work is recorded. This file is now the source: change a value here, release a
+  version, then move each site to it. Never change a copy inside a site.
+
+  Dark is the default; the .light class on <html> switches, as every site
+  already does. Names are the ones the sites use today (--bg-primary,
+  --text-secondary …), so taking the kit changes nothing on screen. Faces are
+  --face-*, not --font-*, because --font-* is Tailwind's theme namespace.
+*/
+:root {
+  /* Accent ramp, hue 222 */
+  --accent-50:  oklch(97% 0.03 222);
+  --accent-100: oklch(93% 0.06 222);
+  --accent-200: oklch(87% 0.10 222);
+  --accent-300: oklch(79% 0.14 222);
+  --accent-400: oklch(72% 0.17 222);
+  --accent-500: oklch(65% 0.18 222);
+  --accent-600: oklch(57% 0.17 222);
+  --accent-700: oklch(48% 0.15 222);
+  --accent-800: oklch(38% 0.12 222);
+  --accent-900: oklch(28% 0.09 222);
+
+  /* Surfaces */
+  --surface-900: #06090f;
+  --surface-800: #090e18;
+  --surface-700: #0c1220;
+  --surface-600: #1c2d4a;
+  --surface-300: #cbd5e1;
+  --surface-200: #e2e8f0;
+  --surface-100: #eef1f8;
+  --surface-50:  #f5f7fb;
+
+  /* Semantic, dark */
+  --bg-primary:     #06090f;
+  --bg-secondary:   #090e18;
+  --bg-card:        #0c1220;
+  --text-primary:   #eef2f7;
+  --text-secondary: #8b9dbf;
+  --text-muted:     #7585a8;
+  --border-color:   rgba(255,255,255,0.07);
+  --border-hover:   rgba(255,255,255,0.14);
+  --cyan:           oklch(65% 0.18 222);
+  --emerald:        oklch(65% 0.17 182);
+  --magenta:        oklch(68% 0.17 340);
+
+  /* Chart series: categorical, assigned in this order, never cycled.
+     A fourth line needs a second chart or a different mark. */
+  --series-1: #009fd1;
+  --series-2: #c78200;
+  --series-3: #d23855;
+
+  /* Faces. Each site loads its own font files; these name the families and
+     use the site's next/font variable where it has one. */
+  --face-heading: var(--font-space-grotesk, "Space Grotesk"), ui-sans-serif, system-ui, sans-serif;
+  --face-body:    var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif;
+  --face-mono:    var(--font-jetbrains-mono, "JetBrains Mono"), ui-monospace, monospace;
+
+  /* Widths */
+  --shell:   1120px; /* nav, main and footer on every site: 1072px inside the gutters */
+  --gutter:  24px;
+  --measure: 68ch;   /* running text inside the shell */
+}
+
+.light {
+  --bg-primary:     #f5f7fb;
+  --bg-secondary:   #ffffff;
+  --bg-card:        #eef1f8;
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #5b6b84;
+  --border-color:   rgba(0,0,0,0.08);
+  --border-hover:   rgba(0,0,0,0.15);
+  /* Accents re-struck for the light ground: the dark-mode 65% fails AA on paper. */
+  --cyan:           oklch(48% 0.15 222);
+  --emerald:        oklch(48% 0.15 182);
+  --magenta:        oklch(50% 0.17 340);
+  --series-1: #0079a6;
+  --series-2: #bb7400;
+  --series-3: #c01242;
+}
+
+/*
+  @garethcooke/site-kit — layout
+
+  Opt-in classes. Nothing here styles a bare element, so importing the kit
+  changes no page until the page uses a class.
+*/
+
+/* The shell: one width for nav, main and footer, so the three bands share an edge. */
+.kit-shell {
+  box-sizing: border-box;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Reading flow. Running text keeps to the measure; everything else (figures,
+   tables, code, demos) takes the full shell, so there are no exemptions to
+   list. Display maths is capped with the text, so it centres on the paragraphs
+   around it. :where() keeps the selector weightless, so a site can override it. */
+.kit-flow > :where(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, hr,
+                   .math-display, .katex-display, .kit-measure) {
+  max-width: var(--measure);
+}
+
+/* The opening line of a page, set large. The class is doubled in this and the
+   next rule so that a site's own `.prose p` (one class and one element) cannot
+   outrank it: the lede and the eyebrow are usually paragraphs inside prose. */
+.kit-lede.kit-lede {
+  margin: 0;
+  max-width: 26ch;
+  font-family: var(--face-heading);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);
+  line-height: 1.22;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+/* A small label above a title: a part, a section, a page number. */
+.kit-eyebrow.kit-eyebrow {
+  margin: 0;
+  font-family: var(--face-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+/* A figure at the full shell width; its caption keeps to the measure. */
+.kit-figure {
+  margin: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.kit-figure > .kit-figure-body {
+  min-width: 0;
+  overflow-x: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--bg-secondary);
+}
+.kit-figure > figcaption {
+  max-width: var(--measure);
+  font-family: var(--face-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+@media (max-width: 480px) {
+  .kit-figure > .kit-figure-body { padding: 0.75rem; border-radius: 12px; }
+}

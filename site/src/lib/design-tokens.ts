@@ -1,43 +1,49 @@
-// Crucible design tokens — colour palette copied verbatim from garethcooke.com.
-// Typography and component scale diverge to suit a dense, code-heavy benchmark context.
-// Keep the color.* and font.* families in sync with the portfolio; everything else is local.
+// Crucible design tokens. Values the estate shares (accent ramp, surfaces, the dark
+// semantic colours, the reading measure) are read from site-kit's tokens.mjs, copied into
+// vendor/site-kit/ from a tagged release: never edit that copy, take a new release instead.
+// Chart palette, typography and component scale are Crucible's own, to suit a dense,
+// code-heavy benchmark context.
+
+import { dark as kit } from '../../vendor/site-kit/tokens.mjs'
 
 export const tokens = {
   color: {
-    // Accent palette — hue 222 (blue-cyan) — identical to garethcooke.com
+    // Accent palette — hue 222 (blue-cyan), from site-kit
     accent: {
-      50:  'oklch(97% 0.03 222)',
-      100: 'oklch(93% 0.06 222)',
-      200: 'oklch(87% 0.10 222)',
-      300: 'oklch(79% 0.14 222)',
-      400: 'oklch(72% 0.17 222)',
-      500: 'oklch(65% 0.18 222)',
-      600: 'oklch(57% 0.17 222)',
-      700: 'oklch(48% 0.15 222)',
-      800: 'oklch(38% 0.12 222)',
-      900: 'oklch(28% 0.09 222)',
+      50:  kit['--accent-50'],
+      100: kit['--accent-100'],
+      200: kit['--accent-200'],
+      300: kit['--accent-300'],
+      400: kit['--accent-400'],
+      500: kit['--accent-500'],
+      600: kit['--accent-600'],
+      700: kit['--accent-700'],
+      800: kit['--accent-800'],
+      900: kit['--accent-900'],
     },
 
-    // Raw surface scale — identical to garethcooke.com
+    // Raw surface scale, from site-kit
     surface: {
-      900: '#06090f',
-      800: '#090e18',
-      700: '#0c1220',
-      600: '#1c2d4a',
+      900: kit['--surface-900'],
+      800: kit['--surface-800'],
+      700: kit['--surface-700'],
+      600: kit['--surface-600'],
     },
 
-    // Crucible is dark-only; no light-mode aliases
+    // Dark-theme semantic colours, from site-kit. Charts read the live theme from CSS
+    // variables (getColors in components/charts/theme.ts); these are the fallback when
+    // there is no document, as during static prerender.
     dark: {
-      bgPrimary:     '#06090f',
-      bgSecondary:   '#090e18',
-      bgCard:        '#0c1220',
-      textPrimary:   '#eef2f7',
-      textSecondary: '#8b9dbf',
-      textMuted:     '#435270',
-      border:        'rgba(255,255,255,0.07)',
-      borderHover:   'rgba(255,255,255,0.14)',
-      cyan:          'oklch(65% 0.18 222)',
-      emerald:       'oklch(65% 0.17 182)',
+      bgPrimary:     kit['--bg-primary'],
+      bgSecondary:   kit['--bg-secondary'],
+      bgCard:        kit['--bg-card'],
+      textPrimary:   kit['--text-primary'],
+      textSecondary: kit['--text-secondary'],
+      textMuted:     kit['--text-muted'],
+      border:        kit['--border-color'],
+      borderHover:   kit['--border-hover'],
+      cyan:          kit['--cyan'],
+      emerald:       kit['--emerald'],
     },
 
     // D3 chart palette — ordered for sorted/unsorted comparison + generic series.
@@ -95,7 +101,7 @@ export const tokens = {
 
   // Prose styles for MDX benchmark write-ups
   prose: {
-    maxWidth:   '72ch',
+    maxWidth:   kit['--measure'],  // site-kit's reading measure
     lineHeight: '1.75',
     codeSize:   '0.875em',
     codePadding: '0.1em 0.4em',
