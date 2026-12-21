@@ -433,16 +433,16 @@ export function RadixSort() {
 
       {/* Controls */}
       <div className="rx-controls">
-        <button type="button" className="rx-btn" onClick={reset} disabled={cur === 0 && !playing}>
+        <button type="button" className="kit-button" onClick={reset} disabled={cur === 0 && !playing}>
           ↺ Reset
         </button>
-        <button type="button" className="rx-btn" onClick={stepBack} disabled={cur === 0}>
+        <button type="button" className="kit-button" onClick={stepBack} disabled={cur === 0}>
           ← Back
         </button>
-        <button type="button" className="rx-btn primary" onClick={togglePlay}>
+        <button type="button" className="kit-button kit-button--primary" onClick={togglePlay}>
           {playing ? '❙❙ Pause' : '▶ Play'}
         </button>
-        <button type="button" className="rx-btn" onClick={stepFwd} disabled={cur === last}>
+        <button type="button" className="kit-button" onClick={stepFwd} disabled={cur === last}>
           Step →
         </button>
         <span className="rx-controls-spacer" />
@@ -583,16 +583,6 @@ const STYLES = `
 /* Controls */
 .rx-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 .rx-controls-spacer { flex: 1 1 auto; }
-.rx-btn {
-  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif); font-size: 13px;
-  padding: 7px 13px; border-radius: 8px; cursor: pointer;
-  border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary);
-  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
-}
-.rx-btn:hover:not(:disabled) { border-color: var(--border-hover); }
-.rx-btn:disabled { opacity: 0.4; cursor: default; }
-.rx-btn.primary { border-color: var(--rx-read); background: color-mix(in srgb, var(--rx-read) 16%, transparent); }
-.rx-btn:focus-visible { outline: 2px solid var(--rx-read); outline-offset: 2px; }
 .rx-speed {
   display: flex; align-items: center; gap: 7px;
   font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; color: var(--text-muted);

@@ -1,6 +1,6 @@
-// @garethcooke/site-kit 1.0.0. Generated from tokens.css by scripts/build.mjs: edit that, not this.
+// @garethcooke/site-kit 1.1.0. Generated from tokens.css by scripts/build.mjs: edit that, not this.
 // For code that cannot read a CSS variable (a canvas, a D3 scale built before paint).
-export const version = "1.0.0"
+export const version = "1.1.0"
 export const dark = Object.freeze({
   "--accent-50": "oklch(97% 0.03 222)",
   "--accent-100": "oklch(93% 0.06 222)",

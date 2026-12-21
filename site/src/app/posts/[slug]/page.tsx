@@ -73,12 +73,12 @@ export default async function PostPage({ params }: { params: { slug: string } })
           ← All posts
         </a>
 
+        {/* The trailing ! on max-w: the kit's own max-width is unlayered and beats a plain utility. */}
         <div className="flex flex-wrap items-center gap-2 min-w-0 w-full sm:w-auto">
           {prev && (
             <a
               href={`/posts/${prev.slug}`}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded text-sm border transition-colors hover:bg-white/[0.05] min-w-0 flex-1 sm:flex-initial sm:max-w-[220px]"
-              style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}
+              className="kit-button min-w-0 flex-1 sm:flex-initial sm:max-w-[220px]!"
               title={prev.title}
             >
               <span className="shrink-0">←</span>
@@ -88,8 +88,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
           {next && (
             <a
               href={`/posts/${next.slug}`}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded text-sm border transition-colors hover:bg-white/[0.05] min-w-0 flex-1 sm:flex-initial sm:max-w-[220px]"
-              style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}
+              className="kit-button min-w-0 flex-1 sm:flex-initial sm:max-w-[220px]!"
               title={next.title}
             >
               <span className="truncate">{next.title}</span>
