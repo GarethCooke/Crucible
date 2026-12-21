@@ -1,7 +1,7 @@
 {
   "package": "@garethcooke/site-kit",
-  "tag": "v1.0.0",
-  "commit": "648c996fd499cd8053e30c4cfa0836be4416c7ab",
+  "tag": "v1.1.0",
+  "commit": "285c93afd7f1fac836292e7f6d1118407c1f54d3",
   "files": [
     "kit.css",
     "tokens.css",

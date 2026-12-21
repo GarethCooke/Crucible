@@ -1,4 +1,4 @@
-/* @garethcooke/site-kit 1.0.0. Generated from tokens.css and layout.css by scripts/build.mjs: edit those, not this. */
+/* @garethcooke/site-kit 1.1.0. Generated from tokens.css and layout.css by scripts/build.mjs: edit those, not this. */
 
 /*
   @garethcooke/site-kit — tokens
@@ -158,4 +158,73 @@
 }
 @media (max-width: 480px) {
   .kit-figure > .kit-figure-body { padding: 0.75rem; border-radius: 12px; }
+}
+
+/* Buttons, for a link or a <button>: raised, filled and 44px tall. --primary is
+   the page's one main destination, in the accent. Ported from garethcooke.com's
+   project pages at 89e9ea4. The classes are doubled for the reason above: a
+   site's `.prose a` would otherwise turn the primary's text cyan on cyan.
+   A hover step with no token of its own is mixed from the resting fill;
+   scripts/check.mjs reads the fills from these rules. */
+.kit-button.kit-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border-hover);
+  border-radius: 8px;
+  background-color: var(--surface-600);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(0,0,0,0.4);
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.light .kit-button.kit-button {
+  background-color: var(--bg-secondary);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 2px 5px rgba(0,0,0,0.08);
+}
+/* A disabled button takes no hover. :where() adds no weight, so the hover rules
+   still rank as they would without it. */
+.kit-button.kit-button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  border-color: var(--cyan);
+  background-color: color-mix(in oklab, var(--surface-600) 92%, white);
+}
+/* White has nowhere lighter to go, so the light theme's step is a tint. */
+.light .kit-button.kit-button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  background-color: color-mix(in oklab, var(--bg-secondary) 94%, var(--cyan));
+}
+.kit-button.kit-button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+.kit-button.kit-button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.kit-button--primary.kit-button--primary,
+.light .kit-button--primary.kit-button--primary {
+  border-color: var(--accent-400);
+  background-color: var(--cyan);
+  color: var(--bg-primary);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 14px color-mix(in srgb, var(--cyan) 28%, transparent);
+}
+.light .kit-button--primary.kit-button--primary { border-color: var(--accent-800); }
+.kit-button--primary.kit-button--primary:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  border-color: var(--accent-400);
+  background-color: color-mix(in oklab, var(--cyan) 86%, white);
+}
+/* A smaller step: the text here is light, and must keep 4.5:1. */
+.light .kit-button--primary.kit-button--primary:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  border-color: var(--accent-800);
+  background-color: color-mix(in oklab, var(--cyan) 95%, white);
 }
